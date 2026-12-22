@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Herbert Njagi</title>
+<meta name="claude:search" content="Personal website for Herbert Njagi, website developer and IT specialist. Read about him and his services, then send an enquiry. Portfolio-style single page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Herbert Njagi: website developer and general IT specialist. Websites, computer support, networks and more.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: split hero with a service console, then About, Services, Process, Contact */
+:root{--bg:#f2f5f9;--card:#fff;--fg:#101c30;--muted:#53627a;--line:#d6deea;--accent:#1d55e0;--on:#fff;--deep:#0d1830;--deepfg:#e8eefb;--deepmuted:#9fb0d0;--signal:#ffb22e;
+--d:'Sora',system-ui,sans-serif;--b:'IBM Plex Sans',system-ui,sans-serif;--m:'IBM Plex Mono',ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1122;--card:#111b33;--fg:#e8eefb;--muted:#9fb0d0;--line:#243354;--accent:#7aa2ff;--on:#0a1122;--deep:#152244;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1122;--card:#111b33;--fg:#e8eefb;--muted:#9fb0d0;--line:#243354;--accent:#7aa2ff;--on:#0a1122;--deep:#152244;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--b)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:9}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-block:12px}
+.brand{font:700 17px var(--d);text-decoration:none;color:var(--fg)}
+.brand span{background:var(--accent);color:var(--on);border-radius:6px;padding:3px 7px;margin-right:8px;font-size:13px}
+.links{display:flex;flex-wrap:wrap;gap:18px}
+.links a{color:var(--muted);text-decoration:none;font-weight:500}.links a:hover{color:var(--accent)}
+h1,h2,h3{font-family:var(--d);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.5vw,2.1rem);margin-bottom:20px}
+h3{font-size:1.1rem}
+section{padding-block:56px;scroll-margin-top:60px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.hero>*{min-width:0}
+.role{color:var(--accent);font:500 14px var(--m);margin:0 0 14px}
+.lead{font-size:1.12rem;color:var(--muted);max-width:52ch}
+.btn{display:inline-block;background:var(--accent);color:var(--on);border:1px solid var(--accent);border-radius:8px;padding:11px 20px;font:600 15px var(--b);text-decoration:none;cursor:pointer}
+.btn.alt{background:none;color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.console{background:var(--deep);color:var(--deepfg);border-radius:14px;padding:22px;font:500 14px var(--m)}
+.console p{margin:0 0 12px;color:var(--deepmuted)}
+.console ul{list-style:none;margin:0;padding:0}
+.console li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #ffffff1f}
+.console li b{color:var(--signal);font-weight:500;white-space:nowrap}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.about>*{min-width:0}
+.about p{max-width:62ch;margin:0 0 14px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;list-style:none;margin:0;padding:0}
+.skills li{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 13px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card p{margin:10px 0 0;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--accent);padding-top:14px}
+.steps li::before{content:"Step " counter(s);font:500 13px var(--m);color:var(--muted);display:block;margin-bottom:6px}
+.contact{display:grid;grid-template-columns:1fr 1.3fr;gap:32px}
+.contact>*{min-width:0}
+dl{margin:0}dt{font-size:13px;color:var(--muted)}dd{margin:0 0 14px;font-weight:600;overflow-wrap:anywhere}dd a{color:var(--accent)}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:500;font-size:14px}
+input,select,textarea{font:400 16px var(--b);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+#out{white-space:pre-wrap;margin:0;font:400 15px var(--b);border:1px dashed var(--line);border-radius:8px;padding:12px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding-block:24px}
+@media (max-width:760px){.hero,.about,.contact{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}section{padding-block:40px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#home"><span>HN</span>Herbert Njagi</a>
+<div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></div></nav></header>
+<main class="wrap">
+<section class="hero" id="home">
+<div>
+<p class="role">Website developer &amp; IT specialist</p>
+<h1>Hi, I'm Herbert. I build websites and fix IT problems.</h1>
+<p class="lead">I help individuals, businesses, schools and organisations get online and keep their technology working.</p>
+<div class="row"><a class="btn" href="#contact">Start a project</a><a class="btn alt" href="#services">See services</a></div>
+</div>
+<div class="console"><p>What I can help with</p><ul>
+<li>New website<b>Design + build</b></li>
+<li>Slow or faulty computer<b>Repair</b></li>
+<li>Wi-Fi and office network<b>Set up</b></li>
+<li>Email, domain, hosting<b>Configure</b></li>
+<li>Staff stuck on software<b>Train</b></li>
+</ul></div>
+</section>
+<section id="about"><h2>About me</h2>
+<div class="about">
+<div>
+<p>I'm Herbert Njagi, a website developer and general IT specialist. My work covers both sides of technology: creating websites that people find easy to use, and solving the everyday problems with computers, networks and software that slow people down.</p>
+<p>I explain things in plain language, tell you what a job involves before I start, and leave you able to manage what I've set up.</p>
+</div>
+<ul class="skills"><li>HTML &amp; CSS</li><li>JavaScript</li><li>WordPress</li><li>Responsive design</li><li>Windows</li><li>Networking</li><li>Hardware repair</li><li>Data backup</li><li>Cyber security basics</li></ul>
+</div></section>
+<section id="services"><h2>Services</h2><div class="grid">
+<div class="card"><h3>Website development</h3><p>Business, portfolio, school, church and shop websites that work well on phones.</p></div>
+<div class="card"><h3>Website maintenance</h3><p>Content updates, fixes, backups and security updates for an existing site.</p></div>
+<div class="card"><h3>Domains, hosting and email</h3><p>Your own web address and professional email, registered and set up correctly.</p></div>
+<div class="card"><h3>Computer support</h3><p>Troubleshooting, software installation, virus removal and hardware upgrades.</p></div>
+<div class="card"><h3>Networking</h3><p>Routers, Wi-Fi coverage, shared printers and small office networks.</p></div>
+<div class="card"><h3>IT advice and training</h3><p>Help choosing equipment and software, and hands-on training for your team.</p></div>
+</div></section>
+<section id="process"><h2>How a project goes</h2><ol class="steps">
+<li><h3>Talk</h3>You tell me what you need or what's going wrong.</li>
+<li><h3>Quote</h3>I confirm the scope, price and timeline.</li>
+<li><h3>Build or fix</h3>I do the work and show you progress.</li>
+<li><h3>Support</h3>I hand over and stay available for follow-up.</li>
+</ol></section>
+<section id="contact"><h2>Contact</h2><div class="contact">
+<dl id="details"></dl>
+<div class="card"><form id="f">
+<label for="n">Your name<input id="n" required></label>
+<label for="r">Phone or email<input id="r" required></label>
+<label for="s">Service<select id="s"><option>Website development</option><option>Website maintenance</option><option>Domains, hosting and email</option><option>Computer support</option><option>Networking</option><option>IT advice and training</option></select></label>
+<label for="msg">What do you need?<textarea id="msg" rows="4" required></textarea></label>
+<button class="btn" type="submit">Prepare message</button>
+</form>
+<div id="res" hidden><p id="hint"></p><pre id="out"></pre><div class="row"><button class="btn" id="copy" type="button">Copy message</button><a class="btn alt" id="wa" target="_blank" rel="noopener" hidden>Open in WhatsApp</a></div></div>
+</div></div></section>
+</main>
+<footer><div class="wrap">© 2026 Herbert Njagi. Website developer and IT specialist.</div></footer>
+<script>
+/* EDIT YOUR DETAILS HERE. WhatsApp: country code first, digits only, e.g. 2547XXXXXXXX */
+const ME={phone:"",email:"",whatsapp:"",location:""};
+const $=id=>document.getElementById(id);
+[["Phone",ME.phone],["Email",ME.email],["WhatsApp",ME.whatsapp&&"+"+ME.whatsapp],["Location",ME.location]].forEach(([k,v])=>{
+ const t=document.createElement("dt"),d=document.createElement("dd");t.textContent=k;d.textContent=v||"To be added";$("details").append(t,d);});
+$("f").addEventListener("submit",e=>{e.preventDefault();
+ const text=`Hello Herbert, I'm ${$("n").value}.\nService: ${$("s").value}\n${$("msg").value}\nReach me on: ${$("r").value}`;
+ $("out").textContent=text;$("res").hidden=false;$("copy").textContent="Copy message";
+ $("hint").textContent="Your message is ready but not yet sent. Copy it and send it to Herbert.";
+ if(ME.whatsapp){$("wa").href="https://wa.me/"+ME.whatsapp+"?text="+encodeURIComponent(text);$("wa").hidden=false;}});
+$("copy").addEventListener("click",()=>{const sel=()=>{getSelection().selectAllChildren($("out"));$("copy").textContent="Selected, now copy it";};
+ try{navigator.clipboard.writeText($("out").textContent).then(()=>$("copy").textContent="Copied",sel);}catch(e){sel();}});
+</script>
+</body>
+</html>
